@@ -10,7 +10,7 @@ No login required. Select **Without AI** for manual examples or **AI agents** fo
 
 [Full-size SVG](public/architecture.svg) · [Download the diagram](https://brevane-kaoly.vercel.app/architecture.png)
 
-Brévan 2.0 connects each service call to payment. AI agents flag unbilled work, draft invoices and reminders, and prepare renewals. Staff approve every critical decision.
+Brévan 2.0 connects each service call to payment. Rules flag possible billing gaps and disputes. AI agents use case history to draft quotes, invoices, reminders and renewals. Staff approve every critical decision.
 
 ## Evidence and limits
 
@@ -27,6 +27,18 @@ These links open the live guest workspace without a login. Each link filters the
 | Billing | [LY26-3653](https://brevane-kaoly.vercel.app/#billing-check) | A resolved Lyon repair at an indicative €413 before tax. Verify grouped invoices and coverage. |
 | Collection | [LY-F2026-00910](https://brevane-kaoly.vercel.app/#disputed-invoice) | Open the row. A dispute suspends reminders despite the overdue balance. |
 | Renewal | [CT-IDF-0206](https://brevane-kaoly.vercel.app/#renewal-check) | A prior annual fee of €2,920 before tax. Check other channels before preparing a new offer. |
+
+### Verify the figures from source
+
+After the build, run `python tests/evidence.py --live` from the repository root. This read-only check independently reads the original CSV exports and mailbox, recomputes counts and amounts in cents and compares them with a fresh guest workspace. It uses no model calls. Omit `--live` for offline calculations with the downloaded exports.
+
+| Source at 30 November 2026 | Selection | Result |
+| --- | --- | --- |
+| Lyon jobs, parts, contracts, assets and invoices | Resolved weekday repairs recorded within 42 days, no identified coverage, parts, linked bill or customer invoice within 42 days. Travel plus time at indicative rates. | 55 visits · €11,492 excl. VAT |
+| Sage and EBP invoice ledgers | Past due and still unpaid at the cutoff. Check disputes and bank credits before collection. | 2,348 invoices · €1,950,575.96 incl. VAT |
+| Contract register and outgoing contract emails | Expired explicit renewals since December 2025 without a matching renewal subject. Other channels may contain an offer. | 48 contracts · €60,230 prior annual fees excl. VAT |
+
+These are separate measures. None establishes additional revenue or cash recovered. See [the calculation](tests/evidence.py) and [the production selection rules](preparer.py).
 
 The [pilot calculator](https://brevane-kaoly.vercel.app/presentation.html#pilot) changes with your assumptions. The figures above come from the case export. Workspace edits can change the active queues.
 
