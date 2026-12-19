@@ -1,0 +1,114 @@
+.views{padding:18px 12px 4px;color:#c5ccda;cursor:pointer;font-size:.9rem;border-top:1px solid #303747;margin-top:18px}
+nav details[open] .views{color:white}
+.desk{--slate:#576478;--blue:#354c96;--green:#107959;--paper:#fff;--line:#dde3ec;font-size:.94rem;color:#172131}
+.desk h1,.desk h2,.desk p{margin:0}
+.desk h1{font-size:clamp(1.45rem,2.1vw,2.1rem);letter-spacing:-.043em;font-weight:690}
+.desk h2{display:flex;gap:9px;align-items:center;font-size:1.12rem;letter-spacing:-.02em}
+.desk p{color:var(--slate);line-height:1.55;margin-top:7px;overflow-wrap:anywhere}
+.desk small,.claimArchive small{display:block;color:var(--slate,#576478);font-size:.8rem;margin-top:5px}
+.split,.deskActions,.queueTabs,.choices,.caseTake,.desk .kpis,.claimArchive{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.split{justify-content:space-between}
+.deskTop{margin-bottom:20px;gap:16px}
+.deskActions{gap:7px}
+.desk .ghost,.desk .primary{font-size:.88rem;min-height:40px;padding:9px 13px}
+.desk .primary{background:#ce432d}
+.desk .primary:hover{background:#af341f}
+.desk .ghost{color:#2c384b}
+.desk button:disabled{opacity:.55}
+.desk .filePick{cursor:pointer;border-radius:8px;display:inline-flex;font-weight:550;position:relative;overflow:hidden}
+.filePick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.journey,.workCard,.levers button,.claimArchive details{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #20334b05}
+.journey{overflow:hidden;margin-bottom:18px}
+.journeyLabel,.fork{padding:14px 20px;display:flex;gap:9px;align-items:center;color:#3b4e68;font-weight:600;flex-wrap:wrap;font-size:.88rem}
+.journeyLabel b{margin-left:auto;color:var(--green)}
+.track{display:flex;justify-content:space-around;overflow-x:auto;background:radial-gradient(#d6deea 1px,transparent 1px) 0 0/16px 16px,#f9fbfe;border-top:1px solid var(--line);padding:25px 10px 18px}
+.track>div{flex:1;position:relative;min-width:106px;text-align:center}
+.track span{background:#fff;margin:auto auto 9px;width:54px;height:54px;display:grid;place-items:center;border:1.5px solid #bdc9dc;box-shadow:0 2px 4px #11295c0b;border-radius:15px;position:relative;color:#5471b7;z-index:1}
+.track>div:not(:last-child):after{content:'';position:absolute;left:50%;width:100%;top:26px;height:2px;background:#c1cedf}
+.track>div.done:after{background:#4baf93}
+.track .here span{color:#c54426;border-color:#de5a3f;background:#fff2eb;box-shadow:0 0 0 5px #ffe4d8}
+.track .done span{color:var(--green);border-color:#26a27f}
+.track i{position:absolute;top:-5px;right:-5px;background:var(--green);border-radius:50%;color:white;display:grid;place-items:center;width:18px;height:18px}
+.track b{font-size:.85rem;font-weight:630}
+.track small{font-size:.75rem;min-height:15px}
+.track .outside{opacity:.57}
+.fork{border-top:1px solid var(--line);font-size:.8rem;font-weight:500}
+.levers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.levers button{display:flex;align-items:stretch;flex-direction:column;text-align:left;gap:4px;padding:18px 20px;min-width:0;transition:border-color .15s,transform .15s}
+.levers button:enabled:hover{border-color:#8594ae;background:white;transform:translateY(-2px)}
+.levers span{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#44536a;font-size:.9rem}
+.levers svg{color:#8b96ac}
+.levers strong{font-size:1.82rem;letter-spacing:-.04em;font-weight:670}
+.levers small{font-weight:430;margin:0}
+.workCard{padding:21px;min-width:0;overflow-wrap:anywhere}
+.desk .split+.queueTabs,.queueTabs,.recovery .split{margin:14px 0}
+.queueTabs,.choices{gap:4px}
+.queueTabs button,.choices button,.pick button{font-size:.82rem;color:#506077;padding:8px 11px;background:#f3f5f9}
+.queueTabs button.marked,.pick button.marked{background:#273956;color:white}
+.queueTabs b{font-variant-numeric:tabular-nums}
+.desk .find{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:#758197;font-size:.85rem}
+.find input{border:0;min-width:0;max-width:100%;background:transparent}
+.desk .none{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f7f9fc;padding:18px;border-radius:10px;color:var(--slate);font-size:.9rem}
+.desk .none button,.future{color:var(--blue)}
+.desk .kpis{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;justify-content:space-between;color:var(--slate);font-size:.82rem}
+.kpis b{color:#1f3547;margin-left:6px;white-space:nowrap}
+.future{margin-top:10px}
+.routeDetail{border-top:1px solid var(--line);font-size:.84rem;padding:11px 20px;color:#425575}
+.routeDetail summary{cursor:pointer;font-weight:580}
+.routeDetail>div{margin-top:10px}
+.routeDetail>div>div{display:grid;grid-template-columns:74px 1.5fr 1fr;align-items:center;padding:8px;gap:6px;border-bottom:1px solid #e8ebf1}
+.routeDetail .focusStep{background:#fff1ec;color:#ad351e}
+.routeDetail small{margin:0}
+.desk .agentHint,.events>.agentEvent b{color:#694498}
+.events>.agentEvent:before{background:#885bc5}
+.desk .find input{width:205px}
+.claimArchive details{min-width:170px}
+.caseGrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.eyebrow{font-size:.78rem;color:#576478;margin-bottom:7px}
+.workFields{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;min-width:0}
+.full,.caseTake{grid-column:1/-1}
+.workFields label,.caseTake label{display:flex;flex-direction:column;align-items:stretch;gap:7px;font-size:.86rem;color:#35445a;font-weight:580;justify-content:flex-end}
+.workFields input,.workFields textarea,.workFields select,.caseTake input{padding:10px 11px;min-width:0;max-width:100%;border-radius:8px;border:1px solid #cdd5e1;background:white;color:#1c2a3d;font:400 .93rem/1.45 'Segoe UI',sans-serif}
+.workFields textarea{resize:vertical}
+.workFields label.confirm{flex-direction:row;align-items:center;justify-content:flex-start;font-weight:450}
+.workFields input[type=checkbox]{accent-color:#147d61;min-width:17px;height:17px}
+.info,.caseTake{font-size:.9rem;line-height:1.55;white-space:pre-line;background:#f0f4fc;color:#273d65;border-radius:9px;padding:13px}
+.pick{max-height:120px;overflow:auto}
+.pick button{margin:2px}
+.events{max-height:550px;overflow:auto;margin-top:15px}
+.events>div{padding:0 10px 16px 16px;position:relative;border-left:1px solid #d5deeb;margin-left:6px}
+.events>div:before{content:'';position:absolute;width:9px;height:9px;border-radius:50%;background:#6082bd;left:-5px;top:5px}
+.events b,.events p{font-size:.86rem;white-space:pre-line}
+.events small{margin:0 0 4px;font-size:.77rem}
+.queueRow,.caseLine{display:grid;align-items:center;grid-template-columns:1.3fr 1fr .65fr auto;text-align:left;gap:12px;width:100%;padding:14px 6px;border-top:1px solid #e8ebf1;border-radius:0;font-size:.87rem}
+.caseLine{grid-template-columns:minmax(0,1fr) 32% auto}
+.caseLine b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caseTake{justify-content:flex-end}
+.guide{margin-bottom:17px;border-left:4px solid var(--blue)}
+.guide p{max-width:93ch;font-size:.91rem;margin:10px 0}
+.claimArchive{margin:14px 0;align-items:flex-start}
+.claimArchive details{flex:1;padding:13px 17px;font-size:.86rem;max-height:300px;overflow:auto}
+.claimArchive summary{cursor:pointer;font-weight:620}
+.claimArchive p{padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:1100px){
+ .caseGrid{grid-template-columns:1fr}
+ .levers button{padding:13px}
+ .workCard{padding:16px}
+}
+@media(max-width:720px){
+ .deskActions .ghost,.deskActions .primary{padding:8px 10px}
+ .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px;padding:18px 6px}
+ .track>div{min-width:0}.track>div:nth-child(3):after{display:none}
+ .track b,.track small{font-size:.72rem}.track span{margin-bottom:6px;width:44px;height:44px}.track>div:not(:last-child):after{top:22px}
+ .levers{grid-template-columns:1fr;gap:8px}
+ .levers button{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .levers strong{grid-row:1/3;grid-column:2;font-size:1.3rem}
+ .levers span{justify-content:flex-start}.levers small{font-size:.74rem}
+ .queueRow,.caseLine{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .caseLine svg{display:none}
+ .workFields{grid-template-columns:minmax(0,1fr)}
+ .desk .find{width:100%}.desk .find input{width:85%}
+ .desk .kpis{display:grid;grid-template-columns:1fr 1fr}
+ .kpis b{display:block;margin:4px 0 0}
+ .journeyLabel{padding:11px 12px}
+}

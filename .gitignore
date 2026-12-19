@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+data/
+.pytest_cache/
+node_modules/
+dist/
+*.log
+*.sqlite*
+test-results/
+playwright-report/
+vercel-out/
+.vercel/
+.env*
+*.pem
+cle-api.txt
+local-prive/

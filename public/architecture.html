@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brévan 2.0 · AI architecture</title><link rel="stylesheet" href="/pitch.css"></head>
+<body><main><nav><a href="/">Brévan 2.0</a><a href="/architecture.html">AI architecture</a><a class="cta" href="/#demo">Run the call →</a></nav>
+<small>System design / model routing / audit trail</small><h1>One case, every handoff.</h1><p class="lead">The server routes work by case state. Each AI task receives relevant facts from the same record. Employees approve sensitive decisions, and the next step sees the resulting evidence.</p>
+<a href="/architecture.svg"><img src="/architecture.svg" alt="Nine stages from initial research and service intake to reconciliation. Select to enlarge." class="flow"></a>
+<div class="row"><a class="cta" href="/architecture.svg">Open the diagram</a><a href="/presentation.html">Read the case study</a></div>
+<section><h2>How we built it</h2>
+<div class="grid"><div><small>Research</small><h3>Reconcile the records</h3><p>We compared team interviews and service notes with invoices, visits, contracts and email exports. Python normalizes dates and IDs, then conservative rules flag cases for review.</p></div>
+<div><small>Engineering</small><h3>Build and connect</h3><p>Codex and Claude assisted with the user interface, workflow rules, imports and checks in parallel. React calls Vercel functions. Redis stores revisions, reservations and events.</p></div>
+<div><small>Verification</small><h3>Test the transitions</h3><p>We checked the two branches and the combined view, then exercised the manual route in a separate workspace. Tests include duplicate payments, role checks and browser layouts.</p></div></div></section>
+<details open><summary>Why these models?</summary><p>GPT-5.4 handles technical reasoning and report review. GPT-5.4 mini drafts quotes, invoices, reminders and renewals. GPT-4o mini summarizes imports and specialized views. GPT-4.1 mini is a fallback for selected model access errors. Prices, stock and balances are calculated by code.</p></details>
+<details open><summary>What happens when something goes wrong?</summary><p>Without approval the job stops. A missing part returns the case to planning. A failed check can trigger a second visit. A dispute goes to the service desk. A refused warranty goes to the archive. If AI is unavailable, the employee can enter a manual draft.</p></details>
+<details open><summary>What remains external?</summary><p>Team mode requires the accounting role to match a credit imported by management. The application cannot authenticate a bank statement. Users confirm external dispatch and email delivery. The interactive exercise uses simulated approvals and payments.</p></details>
+<footer>Brévan 2.0 · Kaoly Hackathon 2026 · Wael &amp; Benjamin · Synthetic case data</footer></main></body></html>
