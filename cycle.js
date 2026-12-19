@@ -182,7 +182,7 @@ async function draft(c,type,ai){
     control:'Agent contrôle. Compare le rapport au diagnostic et à la demande. Signale les incohérences à vérifier avant facturation ou propose le prochain contrôle.',
     quote:'Agent devis. Rédige une proposition de prestation courte avec le périmètre validé et les réserves utiles. Le prix est ajouté séparément.',
     invoice:'Agent facturation. Rédige uniquement le libellé précis des travaux justifiés pour la facture. Aucun prix ni supplément.',
-    reminder:'Agent recouvrement. Rédige un bref courriel courtois de relance en français, sous réserve d’un paiement déjà effectué. Demande une date de règlement. Le montant et la référence sont joints.',
+    reminder:'Agent recouvrement. Rédige un bref courriel courtois de relance en anglais, sous réserve d’un paiement déjà effectué. Demande une date de règlement. Le montant et la référence sont joints.',
     renewal:'Agent contrats. Rédige un courriel de proposition de renouvellement de maintenance. Demande un accord écrit sans promettre le maintien du prix. La formule et son tarif de référence sont joints.'
   }
   const facts={activité:c.kind,demande:c.subject,matériel:c.assetType,urgence:c.priority,couverture:c.cover,
@@ -190,11 +190,11 @@ async function draft(c,type,ai){
     avisSAV:c.advice,contrôle:c.check,visites:c.visits.slice(-3).map(v=>v.report)}
   const out=await ai(orders[type],facts)
   let heading=''
-  if(type==='quote')heading='Devis '+c.id+' · '+money(c.quote)+' HT'
-  if(type==='invoice')heading='Projet de facture · '+(c.job||c.source)+' · '+money(c.net)+' HT · '+money(c.total)+' TTC'
-  if(type==='reminder')heading='Objet : règlement de '+c.invoice+' · solde '+money(c.total-c.paid)+' TTC · échéance '+c.due
-  if(type==='renewal')heading='Objet : renouvellement '+c.source+' · '+c.formula+' · échéance '+c.when+' · ancien tarif '+money(c.estimate)+' HT/an'
-  const result=[heading,out.message.replace(/^Objet\s*:.*\n+/i,'')].filter(Boolean).join('\n')
+  if(type==='quote')heading='Quote '+c.id+' · '+money(c.quote)+' excl. VAT'
+  if(type==='invoice')heading='Draft invoice · '+(c.job||c.source)+' · '+money(c.net)+' excl. VAT · '+money(c.total)+' incl. VAT'
+  if(type==='reminder')heading='Payment for '+c.invoice+' · outstanding '+money(c.total-c.paid)+' incl. VAT · due '+c.due
+  if(type==='renewal')heading='Renewal of '+c.source+' · '+c.formula+' · expires '+c.when+' · previous annual fee '+money(c.estimate)+' excl. VAT'
+  const result=[heading,out.message.replace(/^(?:Objet|Subject)\s*:.*\n+/i,'')].filter(Boolean).join('\n')
   record(c,out.model,out.manual?'Traitement manuel sans IA':orders[type].split('.')[0]+' · '+out.tokens+' jetons',result)
   return result
 }

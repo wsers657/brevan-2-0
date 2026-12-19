@@ -1,8 +1,9 @@
+import {locale,t} from './i18n'
 import React, {useRef, useState, useEffect} from 'react'
 import {money} from '../stages.js'
 import {indicators, readIndicator, sourceRoot, cutoff, lyonOnly} from './provenance'
 
-const number = n => n.toLocaleString('fr-FR')
+const number = n => n.toLocaleString(locale())
 
 export function Indicators({desk,site,view}) {
  const [selected, setSelected] = useState(null)

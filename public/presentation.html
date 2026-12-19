@@ -19,9 +19,36 @@
 <div><small>03 / Finance</small><h3>Follow the balance</h3><p>A reviewed report becomes an invoice draft. In this example, a simulated €198 payment settles the invoice. A dispute pauses collection. Partial payments keep the case open.</p></div>
 </div>
 <div class="row"><a class="cta" href="/#demo">Try the interactive demo →</a><a href="/architecture.html">See how the agents work</a></div>
-<p>Choose “Sans IA” for prewritten manual entries or “Agents IA” for live model calls. Select “Lancer toute la démo” to play the case. Customer approvals, phone audio and payments are simulated in an isolated workspace. No email or invoice is sent.</p></section>
-<section class="offer"><small>Proposed pilot / one branch / six weeks</small><h2>€4,800 cap before tax</h2><p>€1,200 for data mapping and access, €1,600 for scheduling and inventory, €1,200 for contracts and billing, €500 for training and evaluation and up to €300 for hosting and AI.</p>
-<p>Establish a baseline in week one. Compare similar jobs by time to payment, staff minutes, invoicing gaps and disputes. Expand only if verified extra margin and avoided costs cover the pilot and internal effort at constant staffing.</p>
-<p>Optional support costs €350 per month before tax, subject to agreement. Live banking, messaging, telephony and accounting integrations require separate scoping. The pilot uses exports and staff confirmations.</p>
+<p>Choose “Without AI” for manual examples or “AI agents” for live model calls. Select “Play full demo” to play the case. Customer approvals, phone audio and payments are simulated in an isolated workspace. No email or invoice is sent.</p></section>
+<section class="offer" id="pilot"><small>Commercial proposal / Lyon / six weeks / prices before tax</small>
+<h2>Start with €1,200. Cap the pilot at €4,800.</h2>
+<p>Brévane’s 2026 forecast shows €14.15 million in sales and a €660,000 net loss. On 30 November, cash stood at €310,000 with debts frozen. The €800,000 overdraft facility had expired. An upfront company-wide contract would put more pressure on cash. <a href="https://github.com/abhinxx/kaoly-hackathon-2026/blob/c15718258f037136489e2aea5a8225390ad3687d/data/documents/comptes_simplifies_2024-2026.md">Read the case accounts</a>.</p>
+<div class="grid">
+<div><small>Week 1 · €1,200</small><h3>Verify the 55 visits</h3><p>Match invoices, contracts and grouped jobs. Document which items can be billed and the time staff spend on them. Stop here if the remaining value cannot justify the rollout.</p></div>
+<div><small>Weeks 2–5 · €2,800</small><h3>Proceed only on approval</h3><p>€1,600 for dispatch and inventory. €1,200 for billing and renewal checks. Existing staff retain approval rights. No additional hires or compulsory subscription.</p></div>
+<div><small>Week 6 · up to €800</small><h3>Check the result</h3><p>€500 for training and review, plus up to €300 for hosting and AI over the full pilot. Compare time to payment, disputed invoices and minutes per case against the week-one baseline.</p></div>
+</div>
+<h3 style="margin-top:24px">What would justify the fee?</h3>
+<p>At an illustrative €120 of additional contribution per verified job, ten jobs cover the first €1,200. Forty cover the full €4,800 before internal implementation time. The 55 flagged visits are a review list. Some may already be covered, invoiced or disputed.</p>
+<div class="calculator"><label>Verified jobs<input id="jobs" type="number" min="0" max="55" value="10"></label><label>Contribution per job (€)<input id="unit" type="number" min="0" max="100000" value="120"></label><label>Internal effort (€)<input id="cost" type="number" min="0" max="100000" value="0"></label></div>
+<p class="callout" id="result" aria-live="polite"></p>
+<p>Illustrative scenario only. Count only incremental contribution and documented costs avoided. Accelerating payment changes cash timing. An old renewal fee does not establish a sale. No savings or return have been measured yet.</p>
+<p>Separate opt-in support is proposed at €350 per month before tax. Live banking, messaging, telephony and accounting integrations require a separate quote.</p>
 <a href="/#factures">Open the invoice ledger →</a></section>
+<script>
+const inputList = [...document.querySelectorAll('.calculator input')];
+function estimate() {
+ const output = document.getElementById('result');
+ if(inputList.some(field=>field.value===''||!field.checkValidity())) {
+   output.textContent='Enter whole numbers for 0 to 55 jobs and non-negative costs.';
+   return;
+ }
+ const [jobs,contribution,effort]=inputList.map(field=>field.valueAsNumber);
+ const euros=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+ const balance=jobs*contribution-effort;
+ output.textContent='After the initial review fee: '+euros.format(balance-1200)+' · After the full pilot fee: '+euros.format(balance-4800)+'.';
+}
+inputList.forEach(field=>field.addEventListener('input',estimate));
+estimate()
+</script>
 <footer>Brévan 2.0 · Kaoly Hackathon 2026 · Wael &amp; Benjamin · Synthetic case data</footer></main></body></html>

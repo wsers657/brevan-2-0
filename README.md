@@ -4,7 +4,7 @@
 
 [Live application](https://brevane-kaoly.vercel.app/) · [Interactive call demo](https://brevane-kaoly.vercel.app/#demo) · [Presentation and pilot offer](https://brevane-kaoly.vercel.app/presentation.html) · [AI architecture](https://brevane-kaoly.vercel.app/architecture.html)
 
-No login required. Select **Sans IA** for manual examples or **Agents IA** for live drafting. Choose **Lancer toute la démo** to run a repair from the first call to a simulated payment. The exercise writes to its own workspace. No email, bank transfer or external invoice is sent.
+No login required. Select **Without AI** for manual examples or **AI agents** for live drafting. Choose **Play full demo** to run a repair from the first call to a simulated payment. The exercise writes to its own workspace. No email, bank transfer or external invoice is sent.
 
 ![How we used AI to research, build and test Brévan 2.0 and how each case moves through the system](public/architecture.png)
 
@@ -16,7 +16,7 @@ Brévan 2.0 connects each service call to payment. AI agents flag unbilled work,
 
 At the 30 November 2026 cutoff, 55 Lyon repairs warrant a billing check, 2,348 invoices were overdue and 48 expired contracts had no matching renewal email in the contracts mailbox. The figures come from the [official synthetic case](https://github.com/abhinxx/kaoly-hackathon-2026/tree/c15718258f037136489e2aea5a8225390ad3687d). These risks overlap. We have yet to measure actual time saved or incremental margin.
 
-Our proposed six-week pilot in one branch is capped at €4,800 before tax. The [presentation](https://brevane-kaoly.vercel.app/presentation.html) explains the budget and success criteria.
+Our proposed six-week Lyon pilot starts with a €1,200 evidence review. Further work needs approval. The total including that review is capped at €4,800 before tax. The [presentation](https://brevane-kaoly.vercel.app/presentation.html) explains the budget and success criteria.
 
 ## Walk through the evidence
 

@@ -151,7 +151,7 @@ export async function modify(state,body,ai,actor){
  if(op==='draft'){
    guard(r.status==='À relancer','Relance non exigible.')
    const out=await ai('Agent commercial. Rédige une relance de devis courtoise pour demander une réponse ou proposer un échange, sans promettre de délai ou de validité tarifaire. Sans objet, ni signature.',{objet:r.label,agence:r.site,origine:'devis transmis'})
-   entry.draft='Bonjour,\n\n'+out.message+'\n\nDevis '+r.id+' · '+money(r.price)+' HT · transmis le '+r.sent+'\nBrévane Froid & Cuisine'
+   entry.draft='Hello,\n\n'+out.message+'\n\nQuote '+r.id+' · '+money(r.price)+' excl. VAT · sent on '+r.sent+'\nBrévane Froid & Cuisine'
    entry.model=out.model
    return {...event('Brouillon préparé',out.model),draft:entry.draft,model:entry.model}
  }

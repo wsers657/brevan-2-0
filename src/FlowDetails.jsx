@@ -1,3 +1,4 @@
+import {locale,t} from './i18n'
 import React,{useState} from 'react'
 import {stages,money} from '../stages.js'
 
@@ -60,7 +61,7 @@ function boardNodes({names,shown,gates,reviews,active,current,notes,meta,hints,r
   const info=g?g.question:i===0?'Contrôler la source et les lignes du périmètre.':i===1?meta.goal:isAI?'Préparer un avis et vérifier les chiffres utilisés.':meta.stages[i-2]+' · '+(active?.detail||hints[i])
   const state=vote?vote.choice==='yes'?'Accord':'Refus':s?s.ok===false?'À vérifier':'Tracé':closed&&!accepted?'Suspendu':g&&current&&reviews.length===i-n?'À valider':running&&shown.length===i?'En cours':'À venir'
   return {title:s?.title?.replace('Chef · ','Périmètre · ')||title,role:g?.role||(isAI?current?.ai?.model||'GPT-4o mini':'Contrôle automatique'),info,state,
-    proof:vote?new Date(vote.created).toLocaleString('fr-FR'):isAI?current?.ai?.message:s?.text,
+    proof:vote?new Date(vote.created).toLocaleString(locale()):isAI?current?.ai?.message:s?.text,
     route:g?'Accord → '+(names[i+1]||'enregistrer la décision')+'. Refus → interrompre et réexaminer.':isAI?'Texte contrôlé → revue métier. Erreur → interrompre le traitement.':'Puis → '+names[i+1]+'. En cas d’écart, examiner la donnée source.'}
  })
  return [{title:'Sélection du dossier',role:active?.site,info:active?.action||meta.goal,proof:active?.id,state:active?'Sélectionné':'À choisir'},...nodes,

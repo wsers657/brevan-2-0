@@ -1,3 +1,4 @@
+import {locale,t} from './i18n'
 import React,{useEffect,useRef,useState} from 'react'
 import {stages,money} from '../stages.js'
 import {agents,labels,path,callAPI,createWorkspace,loadCall,prepareStep} from './callScenario'
@@ -36,8 +37,8 @@ function AgentOutput({c}){
 }
 
 function listen(){
- const voice=new SpeechSynthesisUtterance(prepareStep(initial().c,null,null,false).description)
- voice.lang='fr-FR'
+ const voice=new SpeechSynthesisUtterance(t(prepareStep(initial().c,null,null,false).description))
+ voice.lang=locale()
  window.speechSynthesis.cancel()
  window.speechSynthesis.speak(voice)
 }
@@ -98,6 +99,7 @@ export function CallDemo({home}){
    <div><h1>Du premier appel au règlement</h1>
    <p>Exercice isolé · Paris · Dépannage {c.id&&<b>· {c.id}</b>}</p></div>
    <div className="rowActions"><a href="/architecture.html" target="_blank" rel="noreferrer">Architecture IA</a>
+    <a href="/presentation.html#pilot" target="_blank" rel="noreferrer">Pilot pricing</a>
     {c.id&&<button className="ghost" onClick={reset} disabled={pending}>Recommencer</button>}</div>
   </div>
   <CallMap c={c}/>
@@ -105,7 +107,7 @@ export function CallDemo({home}){
    <section className="callStage" aria-busy={pending}>
     <div className="callMeta"><span>{closed?'Exercice terminé':'Étape '+number+' / '+(path.length-1)}</span><b>{pending?'En cours…':step.role}</b></div>
     <h2 aria-live="polite">{closed?'Solde réglé':stages[c.step][0]}</h2>
-    <p className={c.id?'':'speech'}>{c.id?step.description:'« '+step.description+' »'}</p>
+    <p className={c.id?'':'speech'}>{c.id?step.description:<>“{step.description}”</>}</p>
     {!c.id&&typeof window.speechSynthesis!=='undefined'&&<button className="listen" onClick={listen}>Écouter l’appel simulé</button>}
     {agent&&<div className="agentWork"><b>{useAI?'Agent IA · '+agent[0]+' · '+agent[1]:'Rédaction manuelle · exemple fourni'}</b><p>Données reprises · {agent[2]}</p></div>}
     {lastDocument&&['diagnosis','approval','control','invoice'].includes(c.step)&&<blockquote>{lastDocument}</blockquote>}
@@ -129,7 +131,7 @@ export function CallDemo({home}){
    <section className="callTrace">
     <h2>Journal du dossier</h2>
     <p>{c.events.length?'Du plus récent au plus ancien':'Le premier événement sera enregistré au décrochage.'}</p>
-    <ol>{[...c.events].reverse().map((e,i)=><li key={e.at+i}><b>{e.action}</b><small>{e.role} · {new Date(e.at).toLocaleTimeString('fr-FR')}</small><details open={e===latest}><summary>Voir la trace</summary><p>{e.detail}</p></details></li>)}</ol>
+    <ol>{[...c.events].reverse().map((e,i)=><li key={e.at+i}><b>{e.action}</b><small>{e.role} · {new Date(e.at).toLocaleTimeString(locale())}</small><details open={e===latest}><summary>Voir la trace</summary><p>{e.detail}</p></details></li>)}</ol>
     {!c.id&&<div className="whatNext"><strong>Quatre interventions IA</strong>{Object.values(agents).map(([name,model])=><div key={name}>{name}<small>{model}</small></div>)}<p>Le SAV confirme le client. Le technicien valide le travail et la comptabilité vérifie le crédit.</p></div>}
    </section>
   </div>

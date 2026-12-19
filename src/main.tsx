@@ -1,3 +1,4 @@
+import {locale,t} from './i18n'
 import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Activity, Check, X, LoaderCircle, PauseCircle, TriangleAlert, CheckCircle2} from 'lucide-react'
@@ -19,8 +20,8 @@ type Review={phase:string;choice:string;created:number}
 type Run={id:string;steps:Step[];item:string;reviews:Review[];gates?:Gate[];ai:{model:string;tokens:number;message:string}}
 type Report={rows:Row[];archive?:Row[];metrics:[string,string|number][];files:{file:string;rows:number;sha:string}[];url:string;a:string;b:string}
 type Hist={id:string;created:number}
-const time=(n:number)=>new Date(n).toLocaleTimeString('fr-FR')
-const stamp=(n:number)=>new Date(n).toLocaleDateString('fr-FR')+' · '+time(n)
+const time=(n:number)=>new Date(n).toLocaleTimeString(locale())
+const stamp=(n:number)=>new Date(n).toLocaleDateString(locale())+' · '+time(n)
 const shared=location.hash.match(/espace=([a-f0-9]{64})/)?.[1]
 if(shared){localStorage.setItem('brevane-workspace',shared);history.replaceState(null,'',location.pathname)}
 const token=localStorage.getItem('brevane-workspace')||Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,'0')).join('')
@@ -30,7 +31,7 @@ let role=localStorage.getItem('brevane-role')||''
 type Imp={id:string;at:number;role?:string;name:string;label:string;rows:number;added:number;changed:number;removed:number;unchanged:number;rejected:number;errors:{line:number;reason:string}[];flows:{flow:number;name:string;before:[string,string|number][];after:[string,string|number][]}[];ai:{message?:string;error?:string;model?:string}}
 type Entry={at:number;role?:string;kind:string;text:string}
 type Measure={flow:number;name:string;accepted:number;refused:number;amounts:Record<string,number>;median:number|null}
-const euro=(n:number)=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})
+const euro=(n:number)=>(n/100).toLocaleString(locale(),{style:'currency',currency:'EUR'})
 async function post(path:string,body:object,signal?:AbortSignal){
  const res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','x-workspace':token,'x-member':session.login},body:JSON.stringify({...body,role:role||undefined}),signal})
  if(!res.ok)throw Error((await res.json()).error||'Service indisponible.')
@@ -159,7 +160,7 @@ function Board({site,flow,busy,B,who,home,me}:{me?:any;site:string;flow:number;b
  {shown.length>0&&<button onClick={()=>D('trace')}>Détail des étapes</button>}</div>
  </div>
  <FlowDetails key={selected} board={{names,shown,gates,reviews,active,current,notes,meta,hints,running,closed,accepted,flow,error}}/>
- <div className="metrics">{report?.metrics.map(([k,v],i)=><button key={k} className={filter===k?'focus':''} disabled={busy} onClick={()=>L(i===0||flow!==0?'Tous':k)}><small>{k}</small><b>{typeof v==='number'?v.toLocaleString('fr-FR'):v}</b>{baseline&&String(baseline[i]?.[1])!==String(v)&&<em className="delta">exports : {typeof baseline[i][1]==='number'?baseline[i][1].toLocaleString('fr-FR'):baseline[i][1]}</em>}</button>)}</div>
+ <div className="metrics">{report?.metrics.map(([k,v],i)=><button key={k} className={filter===k?'focus':''} disabled={busy} onClick={()=>L(i===0||flow!==0?'Tous':k)}><small>{k}</small><b>{typeof v==='number'?v.toLocaleString(locale()):v}</b>{baseline&&String(baseline[i]?.[1])!==String(v)&&<em className="delta">exports : {typeof baseline[i][1]==='number'?baseline[i][1].toLocaleString(locale()):baseline[i][1]}</em>}</button>)}</div>
  {flow===8&&<div className="claimArchive">{['Refusées','Acceptées'].map(group=>{
    const archived=report?.archive?.filter(r=>r.label.startsWith(group==='Refusées'?'refus':'accept'))||[]
    return <details key={group}><summary>{group} · {archived.length}</summary>
@@ -221,7 +222,7 @@ function Board({site,flow,busy,B,who,home,me}:{me?:any;site:string;flow:number;b
  <p>Une agence, six semaines. Option après pilote sur accord exprès : 350 € HT par mois, dont 100 € de consommation plafonnée. Raccordements directs à Sage et EBP, autres métiers et déplacements chiffrés à part.</p>
  <p>Critère de poursuite : sur une période comparable, au moins 4 800 € de contribution additionnelle et de dépenses évitées, constatés et non projetés. Aucun gain n’est garanti. Les dépenses importantes restent soumises à l’accord de l’administratrice.</p></>:modal==='history'?<>{!history.length&&<p>Aucune exécution enregistrée pour cette sélection.</p>}{history.map(h=><button className="line" key={h.id} disabled={busy} onClick={()=>recall(h.id)}>{stamp(h.created)} · {h.id.slice(0,8)}</button>)}</>:modal==='source'?<>
  <p>Situation au 30 novembre 2026. Planning du 1ᵉʳ au 5 décembre. Instantané des exports Brévane, sans synchronisation avec les logiciels métier.</p>
- {report?.files.map(f=><a target="_blank" rel="noreferrer" className="line" href={report.url+f.file} key={f.file}>{f.file} · {f.rows.toLocaleString('fr-FR')} lignes </a>)}</>:modal==='trace'?<>
+ {report?.files.map(f=><a target="_blank" rel="noreferrer" className="line" href={report.url+f.file} key={f.file}>{f.file} · {f.rows.toLocaleString(locale())} lignes </a>)}</>:modal==='trace'?<>
  {shown.map(s=><div key={s.title} className="log"><b>{s.ok===false?'⚠':'✓'} {s.title} · {time(s.time)}</b><p>{s.text}</p></div>)}
  {reviews.map(r=><p key={r.phase}>{gates.find(g=>g.phase===r.phase)?.role||r.phase} · {r.choice==='yes'?'Accord':'Refus'} · {time(r.created)}</p>)}
  {!closed&&<p>{error|| (running?'En cours…':'Validation attendue · '+role)}</p>}</>:<>

@@ -1,3 +1,4 @@
+import {locale,t} from './i18n'
 import React,{useEffect,useState} from 'react'
 import {Menu, X, UserRound} from 'lucide-react'
 import {catalog,groups} from '../catalog.js'
@@ -93,7 +94,7 @@ export function Suite({post,token,Board,session,updateRole}){
  </main>
  {lookup!==null&&<div className="overlay" onClick={()=>search(null)}><div className="dialog palette" role="dialog" aria-label="Recherche rapide" onClick={e=>e.stopPropagation()}>
   <label><input autoFocus value={lookup} placeholder="Client, facture, devis ou outil…" onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&lookup)home(-4,lookup,'Toutes')}}/><button aria-label="Fermer" onClick={()=>search(null)}><X size={15}/></button></label>
-  {navLabels().filter(([id,name])=>[ -4,-5,-6,-2].includes(id)||name.toLowerCase().includes(lookup.toLowerCase())).map(([id,name])=><button key={id} onClick={()=>home(id,lookup,id===-4?'Toutes':id===-5||id===-6?'Tous':'')}>{name}</button>)}
+  {navLabels().filter(([id,name])=>[ -4,-5,-6,-2].includes(id)||t(name).toLowerCase().includes(lookup.toLowerCase())).map(([id,name])=><button key={id} onClick={()=>home(id,lookup,id===-4?'Toutes':id===-5||id===-6?'Tous':'')}>{name}</button>)}
  </div></div>}
  </div>
 }
@@ -136,7 +137,7 @@ function AccountPage({auth,status,start}){
  </section>}
  <section className="surface authForm">
  {me?<><h2>Équipe · {auth.members.length}</h2>
-  {auth.members.map(u=><div key={u.login} className="member"><span><b>{u.name}</b><small>@{u.login} · {u.role} {u.tech}</small></span>{me.admin&&!u.admin&&<button type="button" className="ghost" onClick={()=>{if(confirm('Retirer l’accès de '+u.name+' ?'))submit('revoke',{login:u.login})}}>Retirer</button>}</div>)}
+  {auth.members.map(u=><div key={u.login} className="member"><span><b>{u.name}</b><small>@{u.login} · {u.role} {u.tech}</small></span>{me.admin&&!u.admin&&<button type="button" className="ghost" onClick={()=>{if(confirm(t('Retirer l’accès de')+' '+u.name+' ?'))submit('revoke',{login:u.login})}}>Retirer</button>}</div>)}
   {me.admin&&<form onSubmit={send('invite')}>{pickRole}<button className="primary" disabled={busy}>Créer une invitation</button>
   {code&&<><small>À remettre à une seule personne · valable 24 h. Le destinataire choisit « Rejoindre ».</small><input readOnly value={code} onFocus={e=>e.target.select()}/><button type="button" className="ghost" onClick={async()=>{try{await navigator.clipboard.writeText(code);I('Code copié.')}catch{E('Sélectionnez le code pour le copier.')}}}>Copier le code</button></>}</form>}</>:<>
  <h2>Un espace pour votre équipe</h2>

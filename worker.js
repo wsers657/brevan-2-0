@@ -50,7 +50,7 @@ async function advice(env,meta,site,report,item,retry=false){
   method:'POST',headers:{Authorization:'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},
   signal:AbortSignal.timeout(24000),
   body:JSON.stringify({model:'gpt-4o-mini',temperature:0,max_tokens:200,...(planning?{response_format:{type:'json_object'}}:{}),messages:[
-    {role:'system',content:'Tu assistes le service '+meta.group+' de Brévane. '+instruction+' Français courant, maximum 55 mots, sans markdown. Uniquement les faits fournis. Énonce une proposition pour le dossier sélectionné. Ne crée aucun montant, référence, date, identité ou action réalisée. Aucune promesse de gain. Seul un humain décide.'+(retry?' N’écris aucun chiffre ni aucune référence.':'')},
+    {role:'system',content:'Tu assistes le service '+meta.group+' de Brévane. '+instruction+' Réponds uniquement en anglais, maximum 55 mots, sans markdown. Uniquement les faits fournis. Énonce une proposition pour le dossier sélectionné. Ne crée aucun montant, référence, date, identité ou action réalisée. Aucune promesse de gain. Seul un humain décide.'+(retry?' N’écris aucun chiffre ni aucune référence.':'')},
     {role:'user',content:facts}
   ]})
  })
@@ -112,7 +112,7 @@ async function requestApi(req,env,path){
    const day=new Date().toISOString().slice(0,10)
    for(const [k,n] of [[workspace,40],['total',300]])if(!await db.spend(k+day,n))return reject('Plafond IA atteint.',429)
    const fd=new FormData()
-   fd.set('model','gpt-transcribe');fd.set('language','fr')
+   fd.set('model','gpt-transcribe')
    fd.set('file',new Blob([Buffer.from(clip,'base64')],{type:mime}),'note.'+(mime==='audio/mpeg'?'mp3':mime.split('/')[1]))
    const response=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+env.OPENAI_API_KEY},body:fd,signal:AbortSignal.timeout(30000)})
    if(!response.ok)return reject('Transcription indisponible ('+response.status+'). Saisir le texte.',503)
@@ -186,7 +186,7 @@ async function requestApi(req,env,path){
     let allowed=true
     for(const [scope,max] of [[workspace,40],['total',300]])if(allowed&&!await db.spend(scope+today,max))allowed=false
     if(!allowed)ai={error:'Plafond IA quotidien atteint : import enregistré sans analyse.'}
-    else try{ai=await ask(env,'Tu analyses un fichier importé dans l’outil de pilotage de Brévane pour les responsables des fonctions concernées. Dis en français courant, maximum 70 mots, sans markdown : ce que le fichier change dans les indicateurs avant et après, les lignes refusées à corriger, et la première vérification humaine à faire. Uniquement les faits fournis. Aucun montant, référence ou date inventés. Aucune promesse de gain. Seul un humain décide.',JSON.stringify({fichier:body.name.slice(0,80),...summary}))}
+    else try{ai=await ask(env,'Tu analyses un fichier importé dans l’outil de pilotage de Brévane pour les responsables des fonctions concernées. Réponds uniquement en anglais, maximum 70 mots, sans markdown : ce que le fichier change dans les indicateurs avant et après, les lignes refusées à corriger, et la première vérification humaine à faire. Uniquement les faits fournis. Aucun montant, référence ou date inventés. Aucune promesse de gain. Seul un humain décide.',JSON.stringify({fichier:body.name.slice(0,80),...summary}))}
     catch(e){ai={error:e.message}}
    }
    const entry={id:crypto.randomUUID(),at:Date.now(),role,name:body.name.slice(0,80),sha:await digest(encode.encode(body.text)),...summary,ai}

@@ -22,7 +22,7 @@ export const stages = {
   closed: ['Clôturé','Direction',6,'']
 }
 export const branches = ['Dépannage','Installation','Maintenance']
-export const money = n => (n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})
+export const money = n => (n/100).toLocaleString('en-IE',{style:'currency',currency:'EUR'})
 export const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date())
 export function previousMonth(iso){
   const [year,month,day]=iso.split('-').map(Number)

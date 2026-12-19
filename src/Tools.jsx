@@ -1,3 +1,4 @@
+import {locale,t} from './i18n'
 import React,{useEffect,useRef,useState} from 'react'
 import {ArrowRight,ArrowUpRight,Download,FileText,Clock3,ReceiptText,ScanLine,CalendarClock,Plus,ChevronLeft,ChevronRight,ChevronDown,PhoneIncoming,FileClock,Search,Check,X,RefreshCw,Copy,Mail,Printer,LoaderCircle,Sparkles,FileInput,CheckCircle2,AlertCircle,ArrowLeft,ArrowUpDown,SquarePlay,ArrowDownLeft,HardHat,CalendarDays,UserRound,ShieldAlert} from 'lucide-react'
 import {money,today,branches,stages} from '../stages.js'
@@ -7,10 +8,11 @@ const labels={home:'Vue d’ensemble',bills:'État des comptes',sales:'Relance d
 const subs={home:'Priorités commerciales et suivi de la trésorerie',bills:'Factures Sage et EBP au 30 nov. 2026 et mouvements de cet espace',sales:'Devis des douze derniers mois de l’export et offres de cet espace',phone:'Appels manqués sans rappel décroché sous 24 h ni demande identifiée sous 48 h',field:'Passages planifiés dans vos dossiers',activity:'Suivi des décisions enregistrées dans cet espace',imports:'Mettre à jour vos dossiers à partir d’un export CSV'}
 const buckets=['1 à 30 jours','31 à 60 jours','61 à 90 jours','Plus de 90 jours']
 const tabs={bills:['Échues','À relancer','À échoir','Réglées','Litiges','Acomptes','Toutes'],sales:['À relancer','À envoyer','En attente','Acceptés','Refusés','Tous'],phone:['À rappeler','À identifier','En dossier','Traités','Tous']}
-const fmt=n=>Number(n||0).toLocaleString('fr-FR')
-const num=n=>(n/100).toLocaleString('fr-FR',{maximumFractionDigits:0})+' €'
+const fmt=n=>Number(n||0).toLocaleString(locale())
+const wholeEuros=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0,minimumFractionDigits:0})
+const num=n=>wholeEuros.format(n/100)
 const date=d=>d?d.slice(0,10).split('-').reverse().join('/'):'—'
-const short=d=>d?new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}):'—'
+const short=d=>d?new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'}):'—'
 const filterFor=(view,jump)=>jump.group||tabs[view]?.[0]||''
 const roleNames={phone:'Responsable SAV',sales:'Administration des ventes',bills:'Comptabilité'}
 const agency=s=>s==='Ensemble'?'Paris et Lyon':s
@@ -90,7 +92,7 @@ export function Tools({auth,site,flow,post,jump,setBusy,busy,who,setRole,home}){
   <div className="pageTitle">
    <div><h1>{labels[view]}</h1><p>{subs[view]}</p></div>
    <div className="rowActions">
-   {view==='home'&&<button className="ghost" onClick={()=>home(-1,'','',{demo:true})}>Démo</button>}
+   {view==='home'&&<><a className="pitchLink" href="/presentation.html#pilot" target="_blank" rel="noreferrer">Pilot pricing</a><button className="ghost" onClick={()=>home(-1,'','',{demo:true})}><SquarePlay size={16}/> Run call demo</button></>}
    {view==='bills'&&<button className="ghost" disabled={busy||loading||!data?.length} onClick={exportCsv}>{busy?'Préparation…':'Exporter'}</button>}
    {view!=='home'&&<button className="ghost" title="Actualiser" aria-label="Actualiser" disabled={busy} onClick={reload}><RefreshCw size={15} className={loading?'spin':''}/></button>}
    {['sales','phone','home'].includes(view)&&<button className="primary" onClick={()=>home(-1,'new')}>Nouvelle demande</button>}
@@ -156,7 +158,7 @@ function Rows({kind,rows,show,pending}){
    const bill=kind==='bills',status=r.dispute?'Litige':r.blocked?'Suspendu':r.status||'À vérifier'
    const delay=bill&&status==='Échues'&&r.delay>0
    const positive=['Réglées','Acceptés','Traités','En dossier'].includes(status)
-   const text=delay?'Retard de '+r.delay+' j':({Réglées:'Réglée',Acceptés:'Accepté',Refusés:'Refusé',Traités:'Traité'}[status]||status)
+   const text=delay?'Overdue by '+r.delay+(r.delay===1?' day':' days'):({Réglées:'Réglée',Acceptés:'Accepté',Refusés:'Refusé',Traités:'Traité'}[status]||status)
    return <button className="recordRow" key={r.id} disabled={pending} onClick={()=>show(kind,r)}>
     <span><b>{r.id}</b><small>{r.site}</small></span>
     <span>{r.client||'Non identifié'}{kind==='sales'&&<small>{r.label}</small>}</span>
@@ -171,8 +173,8 @@ function Rows({kind,rows,show,pending}){
 }
 function Drawer({item:r,kind,close,who,auth,setRole,busy,operate,home,openBill,error,note}){
  const bill=kind==='bills',sales=kind==='sales',phone=kind==='phone'
- const subject=bill?'Règlement de la facture '+r.id:'Suivi de votre devis '+r.id
- const suggested=sales?'Bonjour,\n\nAvez-vous pu étudier notre devis '+r.id+' pour '+r.label+' ('+money(r.price)+' HT) ? Nous pouvons revoir le périmètre et confirmer les conditions avec vous. Préférez-vous échanger par téléphone ?\n\nBrévane Froid & Cuisine':bill?'Bonjour,\n\nSauf règlement intervenu entre-temps, la facture '+r.id+' présente un solde de '+money(r.rest)+' TTC, à échéance du '+date(r.due)+'. Pouvez-vous nous confirmer la date prévue de règlement ou nous signaler une difficulté ?\n\nBrévane Froid & Cuisine':''
+ const subject=bill?'Payment for invoice '+r.id:'Follow-up on quote '+r.id
+ const suggested=sales?'Hello,\n\nHave you had a chance to review quote '+r.id+' for '+t(r.label)+' ('+money(r.price)+' excl. VAT)? We can review the scope or arrange a call to answer any questions.\n\nBrévane Froid & Cuisine':bill?'Hello,\n\nInvoice '+r.id+' was due on '+t(date(r.due))+' and shows '+money(r.rest)+' outstanding including VAT. Could you confirm the expected payment date or let us know if anything needs attention? Please disregard this note if you have already paid.\n\nBrévane Froid & Cuisine':''
  const [draft,D]=useState(r.draft||suggested),[model,M]=useState(r.model),[answer,S]=useState(''),[proof,P]=useState('')
  const role=bill&&r.dispute?'Responsable SAV':roleNames[kind]
  const active=who===role
@@ -249,7 +251,7 @@ function Imports({data,post,site,perform,reload,busy,auth}){
     {result.errors.map(e=><small key={e.line}>Ligne {e.line} · {e.reason}</small>)}
     <p>{result.ai.message||result.ai.error}</p><small>{result.ai.model}</small></div>}
    <h3>Derniers imports</h3>
-   {data.imports.map(v=><button key={v.id} className="taskLink" onClick={()=>I(v)}>{v.name}<small>{new Date(v.at).toLocaleDateString('fr-FR')}</small></button>)}
+   {data.imports.map(v=><button key={v.id} className="taskLink" onClick={()=>I(v)}>{v.name}<small>{new Date(v.at).toLocaleDateString(locale())}</small></button>)}
    {!data.imports.length&&<p>Aucun fichier ajouté dans cet espace.</p>}
   </section>
  </div>
@@ -274,7 +276,7 @@ function Activity({data,who,setRole,auth,busy,operate,home}){
  <div className="accountGrid">
   <section className="surface authForm">
    <h2>Historique de l’espace</h2>
-   {data.log.slice(0,40).map((e,i)=><div className="eventLine" key={i}><small>{new Date(e.at).toLocaleString('fr-FR')} · {e.actor||e.role}</small><p>{e.text}</p></div>)}
+   {data.log.slice(0,40).map((e,i)=><div className="eventLine" key={i}><small>{new Date(e.at).toLocaleString(locale())} · {e.actor||e.role}</small><p>{e.text}</p></div>)}
    {!data.log.length&&<p>Les actions de l’équipe seront consignées ici.</p>}
   </section>
   <section className="surface authForm">

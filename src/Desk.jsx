@@ -1,3 +1,4 @@
+import {locale,t} from './i18n'
 import React,{useEffect,useState} from 'react'
 import {Check, ShieldAlert} from 'lucide-react'
 import {Indicators} from './Indicators'
@@ -20,8 +21,8 @@ const help={
  'Date à préciser':'La date de fin manque dans le contrat actif. Renseigner une échéance vérifiée pour préparer le renouvellement un mois avant.',
  'Déjà proposés':'Une proposition figure dans les courriels sortants de la boîte contrats. Vérifier la réponse avant toute nouvelle démarche.'
 }
-const fmt=d=>d?new Date(d).toLocaleDateString('fr-FR'):''
-const number=n=>(n||0).toLocaleString('fr-FR')
+const fmt=d=>d?new Date(d).toLocaleDateString(locale()):''
+const number=n=>(n||0).toLocaleString(locale())
 const label=c=>c.blocked?'Suspendu':stages[c.step][0]
 
 function Journey({c}){
@@ -181,7 +182,7 @@ export function Desk({site,flow,who,setRole,post,token,setBusy,busy,navigate,jum
        {id==='new'?<section className="workCard"><h2>Parcours prévu</h2><p>Le SAV confirme le client et le contrat. Le chef technique vérifie le diagnostic proposé par l’IA.</p>
          <p>Un devis est obligatoire en installation. Une reprise conserve les visites précédentes. Une prestation couverte peut être clôturée avec justificatif.</p><p>Le règlement est confirmé par la comptabilité sur justificatif bancaire.</p></section>:
        <section className="workCard"><h2>Historique</h2><p>{c.site} · {c.client} · {c.equipment||c.source} {c.tech&&' · '+c.tech}</p>
-         <div className="events">{[...c.events].reverse().map((e,i)=><div key={i} className={e.role.startsWith('gpt-')?'agentEvent':''}><small>{new Date(e.at).toLocaleString('fr-FR')} · {e.role}{e.actor&&e.actor!==e.role?' · '+e.actor:''}</small><b>{e.action}</b><p>{e.detail}</p></div>)}</div></section>}
+         <div className="events">{[...c.events].reverse().map((e,i)=><div key={i} className={e.role.startsWith('gpt-')?'agentEvent':''}><small>{new Date(e.at).toLocaleString(locale())} · {e.role}{e.actor&&e.actor!==e.role?' · '+e.actor:''}</small><b>{e.action}</b><p>{e.detail}</p></div>)}</div></section>}
      </div></>:id?<p>Dossier indisponible. Actualisez la sélection.</p>:<>
       <Indicators desk={desk} site={site} view={view}/>
       <Journey c={{step:'intake'}}/>
