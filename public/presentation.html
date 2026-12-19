@@ -5,14 +5,14 @@
 <header><small>Brévane Froid &amp; Cuisine / Paris + Lyon</small>
 <h1>Get paid for the work already done.</h1>
 <p class="lead">Brévane loses track of jobs between the service desk, the van and finance. Brévan 2.0 gives each job one record, an owner and a next action until the balance is settled.</p></header>
-<section class="stats">
-<div><small>01 / Billing</small><b>55 visits</b><p>€11,492 before tax at indicative rates. These Lyon repairs need a billing check. A grouped invoice or contract may explain the gap.</p></div>
-<div><small>02 / Collection</small><b>€1.95m</b><p>2,348 overdue invoices including tax at 30 November 2026. Confirm the balance and pause disputed invoices before sending a reminder.</p></div>
-<div><small>03 / Retention</small><b>48 contracts</b><p>€60,230 in prior annual fees before tax. No renewal offer found in the contracts mailbox. Check other channels first.</p></div>
+<section class="stats" aria-label="Brévane export as of 30 November 2026">
+<div><small>01 / Billing</small><b>55 visits</b><p>€11,492 before tax at indicative rates. These Lyon repairs need a billing check. A grouped invoice or contract may explain the gap.</p><a href="/#billing-check">Inspect LY26-3653 →</a></div>
+<div><small>02 / Collection</small><b>€1.95m</b><p>2,348 overdue invoices including tax at 30 November 2026. Confirm the balance and pause disputed invoices before sending a reminder.</p><a href="/#disputed-invoice">Check LY-F2026-00910 →</a></div>
+<div><small>03 / Retention</small><b>48 contracts</b><p>€60,230 in prior annual fees before tax. No renewal offer found in the contracts mailbox. Check other channels first.</p><a href="/#renewal-check">Review CT-IDF-0206 →</a></div>
 </section>
-<p>These figures cover different risks and cannot be added together. The pilot has yet to measure cash recovered or time saved. <a href="/">Inspect the source files and selection rules</a>.</p>
+<p>Figures from the 30 November 2026 export. Select any reference above to check its current status in the workspace. These figures cover different risks and cannot be added together. The pilot has yet to measure cash recovered or time saved. <a href="/">Inspect the source files and selection rules</a>.</p>
 <section><small>Walkthrough / 14 steps</small><h2>A call before lunch service.</h2>
-<p class="lead">A Paris restaurant reports hollow ice cubes. Follow the repair through an approved quote, a reserved pump and a signed service report.</p>
+<p class="lead">A Paris restaurant reports hollow ice cubes. Follow the repair through an approved quote, a reserved pump and a reviewed service report.</p>
 <div class="grid">
 <div><small>01 / Service desk</small><h3>Answer the call</h3><p>Find the customer and machine. GPT-5.4 helps qualify the fault. The technical lead confirms the diagnosis. GPT-5.4 mini drafts the quote for review.</p></div>
 <div><small>02 / Dispatch</small><h3>Send a prepared technician</h3><p>The server checks the schedule and reserves a pump. The technician records the repair and test cycle. A failed check sends the job back for review.</p></div>
@@ -51,4 +51,4 @@ function estimate() {
 inputList.forEach(field=>field.addEventListener('input',estimate));
 estimate()
 </script>
-<footer>Brévan 2.0 · Kaoly Hackathon 2026 · Wael &amp; Benjamin · Synthetic case data</footer></main></body></html>
+<footer>Brévan 2.0 · Kaoly Hackathon 2026 · Wael &amp; Benjamin · Synthetic case data <a href="https://github.com/wsers657/brevan-2-0">Source code</a></footer></main></body></html>

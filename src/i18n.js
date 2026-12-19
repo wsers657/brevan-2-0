@@ -24,7 +24,9 @@ export function t(value){
  if(typeof value!=='string'||locale()==='fr-FR'||!value.trim())return value
  const clean=value.trim()
  if(Object.hasOwn(strings,clean))return value.replace(clean,()=>strings[clean])
- if(/^https?:|^[A-Z0-9._/-]+$/.test(clean))return value
+ if(/^https?:/.test(clean))return value
+ if(/^\d{2}\/\d{2}\/20\d{2}$/.test(clean))return displayNumbers(value)
+ if(/^[A-Z0-9._/-]+$/.test(clean))return value
  return displayNumbers(value.replace(matcher,match=>strings[match]))
 }
 export function localizeProps(type,props){

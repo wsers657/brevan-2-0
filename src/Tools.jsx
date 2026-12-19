@@ -187,7 +187,7 @@ function Drawer({item:r,kind,close,who,auth,setRole,busy,operate,home,openBill,e
   <h2>{r.id}</h2><p>{r.label} · {r.status}</p>
   {!phone&&<div className="sheetPrice">{money(sales?r.price:r.total)} <small>{sales?'HT':'TTC'}</small></div>}
   {r.client&&<button className="link" onClick={()=>home(-4,'','Toutes',{client:r.client})}>Compte client {r.client} </button>}
-  {bill?<>{row('Émission',date(r.issued))}{row('Échéance',date(r.due))}{row('Montant HT',money(r.net))}{row('Solde TTC',money(r.rest))}{row('Intervention',r.job)}{row('Relances de l’export',r.count===''?'Non renseigné':String(r.count))}{r.paid&&row('Dernier versement',date(r.paid))}{(r.mail||r.follow)&&row('Dernier suivi',date(r.follow||r.mail))}{r.contest&&row('Signalement par courriel',date(r.contest))}
+  {bill?<>{row('Issued',date(r.issued))}{row('Échéance',date(r.due))}{row('Montant HT',money(r.net))}{row('Solde TTC',money(r.rest))}{row('Intervention',r.job)}{row('Relances de l’export',r.count===''?'Non renseigné':String(r.count))}{r.paid&&row('Dernier versement',date(r.paid))}{(r.mail||r.follow)&&row('Dernier suivi',date(r.follow||r.mail))}{r.contest&&row('Signalement par courriel',date(r.contest))}
    {r.dispute&&<div className="error"><ShieldAlert size={18}/>Relance suspendue. Le SAV doit instruire la contestation ou l’écart de couverture.</div>}
    {r.status==='Échues'&&!r.dispute&&!r.caseId&&<><h3>Proposition avant contrôle</h3><p className="draftText">{suggested}</p><small>Modèle de texte · vérifier le relevé, le dernier contact et les litiges dans le dossier avant tout envoi.</small></>}
    {r.status!=='Échues'&&<small>La date de référence pour l’historique est le 30 novembre 2026. Aucune relance d’une facture non échue ou réglée.</small>}

@@ -176,3 +176,15 @@ dialog.evidence{position:fixed;inset:16px 16px 16px auto;width:min(488px,calc(10
 .evidence .muted{margin:16px 0;color:var(--ink-3);font-size:14px}
 .suite .process>summary:after{margin-left:5px}
 @media(max-width:720px){.evidence .text{padding:18px 22px}.evidence .evidenceHead,.evidence .nextAction{padding:12px 18px}.evidence .metric strong{font-size:48px}.evidence .metric b{font-size:14px}.levers button>span:first-child:after{margin-left:auto}}
+
+.suite .deskActions .callLaunch{background:var(--ink);color:white;gap:8px}
+.callLaunch span{color:var(--frost);font-size:12px}
+.desk .journeyDemo{font:500 14px var(--text);color:var(--cold);margin-left:auto;padding:6px 0;background:none}
+.desk .proofLinks{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:-6px 2px 20px;font:500 14px/1.5 var(--text)}
+.desk .proofLinks span{color:var(--ink-3)}
+.desk .proofLinks a{color:var(--cold);text-underline-offset:4px;text-decoration-color:#8cb7d6}
+.desk .proofLinks a:hover,.desk .journeyDemo:hover{text-decoration:underline}
+.suite .levers button{justify-content:flex-start}
+.suite .node strong{overflow-wrap:anywhere;min-width:0}
+.suite .palette>small{display:block;margin:10px 12px;color:var(--ink-3)}
+@media(max-width:720px){.desk .proofLinks{gap:0 16px}.desk .proofLinks a{display:flex;align-items:center;min-height:44px}.desk .proofLinks span{width:100%}.desk .journeyDemo{margin-left:0}.suite .deskActions .callLaunch{gap:4px}}

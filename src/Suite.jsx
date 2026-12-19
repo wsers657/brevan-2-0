@@ -15,7 +15,18 @@ const links=[
 const navItem=id=>links.find(l=>l[0]===id)
 const navLabels=()=>[...links,...catalog.map(c=>[c.id,c.name,'metier-'+c.id])]
 const route=()=>{const hash=location.hash.slice(1).split('?')[0];return (navLabels().find(i=>i[2]===hash)?.[0]??-1)}
-const getState=()=>({flow:route(),jump:{reference:'',group:'',key:crypto.randomUUID()}})
+// Direct links preselect a record in the same live queues as the workspace.
+// Opening a link never starts an AI task or writes to a case.
+const evidenceLinks={
+ 'billing-check':{flow:-2,group:'Bons ciblés',reference:'LY26-3653'},
+ 'disputed-invoice':{flow:-4,group:'Toutes',reference:'LY-F2026-00910'},
+ 'renewal-check':{flow:-2,group:'Sans proposition',reference:'CT-IDF-0206'}
+}
+function getState(){
+ const hash=location.hash.slice(1)
+ const example=Object.hasOwn(evidenceLinks,hash)?evidenceLinks[hash]:null
+ return {flow:example?.flow??route(),jump:{reference:example?.reference||'',group:example?.group||'',key:crypto.randomUUID()}}
+}
 const account=async(action,body={})=>{
  const res=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,action})})
  const v=await res.json()
@@ -62,13 +73,28 @@ export function Suite({post,token,Board,session,updateRole}){
   if(site===s)return
   S(s);home(flow)
  }
+ // A tool name opens that screen. Only pass unrecognised text to record searches.
+ const query=lookup?.trim()||''
+ const matches=lookup===null?[]:navLabels().filter(([,name])=>t(name).toLowerCase().includes(query.toLowerCase()))
+ const searches=[-1,-4,-5,-6,-2]
+ function searchRecords(id){
+  if(id===-1)return home(id,'','',{keyword:query})
+  const group=id===-4?'Toutes':id===-2?'':'Tous'
+  home(id,query,group)
+ }
+ function submitSearch(){
+  if(!query)return
+  const exact=matches.find(([,name])=>t(name).toLowerCase()===query.toLowerCase())
+  if(exact||matches.length===1)return home((exact||matches[0])[0])
+  searchRecords(/^BR-/i.test(query)?-1:/^(DEV|DE|LY-D)/i.test(query)?-5:-4)
+ }
  const title=navLabels().find(i=>i[0]===flow)?.[1]
- const link=([id,label])=><button key={id} disabled={busy} className={flow===id?'active':''} onClick={()=>home(id)}>{label}</button>
+ const link=([id,label])=><button key={id} disabled={busy} aria-current={flow===id?'page':undefined} className={flow===id?'active':''} onClick={()=>home(id)}>{label}</button>
  const common={site,flow,who,setRole:role,post,busy,setBusy:B,jump,home,auth,token}
  if(!auth)return <div className="connecting">{error?<><p>{error}</p><button className="primary" onClick={start}>Réessayer</button></>:<>Brévane · Ouverture de l’espace…</>}</div>
  return <div className={'shell suite '+(menu?'open':'')}>
  {menu&&<button className="shade" aria-label="Fermer" onClick={()=>showMenu(false)}/>}
- <aside>
+ <aside id="app-navigation">
   <button className="brand" onClick={()=>home(-1)}>Brévan 2.0</button>
   <nav>
    <button className="navSearch" onClick={()=>search('')}>Rechercher<kbd>Ctrl K</kbd></button>
@@ -81,7 +107,7 @@ export function Suite({post,token,Board,session,updateRole}){
  </aside>
  <main>
   <header>
-   <button className="mobile" aria-label="Menu" onClick={()=>showMenu(true)}><Menu size={20}/></button>
+   <button className="mobile" aria-label="Menu" aria-expanded={menu} aria-controls="app-navigation" onClick={()=>showMenu(true)}><Menu size={20}/></button>
    <div className="breadcrumb">{flow>=0?catalog[flow].group:flow<=-4?'Outils':'Pilotage'}<span aria-hidden="true">/</span><b>{title}</b></div>
    {flow===-11?<a className="pitchLink" target="_blank" rel="noreferrer" href="/presentation.html">Présentation</a>:<><div className="sites">{['Ensemble','Paris','Lyon'].map((s,i)=><button key={s} disabled={busy} className={s===site?'current':''} onClick={()=>chooseSite(s)}>{i===0?'Ensemble':s}</button>)}</div>
    {me?<button className="signed" onClick={()=>home(-9)}>{me.role}</button>:<label className="persona"><select aria-label="Métier de démonstration" value={who} onChange={e=>role(e.target.value)} disabled={busy}><option value="">Choisir mon métier</option>{roles.map(r=><option key={r} value={r}>{r}</option>)}</select></label>}
@@ -93,8 +119,9 @@ export function Suite({post,token,Board,session,updateRole}){
    <Tools key={site+jump.key} {...common}/>:<Board key={site+flow} {...{site,flow,busy,B,who,home,me}}/>}
  </main>
  {lookup!==null&&<div className="overlay" onClick={()=>search(null)}><div className="dialog palette" role="dialog" aria-label="Recherche rapide" onClick={e=>e.stopPropagation()}>
-  <label><input autoFocus value={lookup} placeholder="Client, facture, devis ou outil…" onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&lookup)home(-4,lookup,'Toutes')}}/><button aria-label="Fermer" onClick={()=>search(null)}><X size={15}/></button></label>
-  {navLabels().filter(([id,name])=>[ -4,-5,-6,-2].includes(id)||t(name).toLowerCase().includes(lookup.toLowerCase())).map(([id,name])=><button key={id} onClick={()=>home(id,lookup,id===-4?'Toutes':id===-5||id===-6?'Tous':'')}>{name}</button>)}
+  <label><input autoFocus value={lookup} placeholder="Client, facture, devis ou outil…" onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')submitSearch()}}/><button aria-label="Fermer" onClick={()=>search(null)}><X size={15}/></button></label>
+  {matches.map(([id,name])=><button key={id} onClick={()=>home(id)}>{name}</button>)}
+  {query&&<><small>Search records in</small>{searches.map(id=><button key={id} onClick={()=>searchRecords(id)}>{navItem(id)[1]}</button>)}</>}
  </div></div>}
  </div>
 }

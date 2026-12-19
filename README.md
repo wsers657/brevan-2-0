@@ -20,6 +20,16 @@ Our proposed six-week Lyon pilot starts with a €1,200 evidence review. Further
 
 ## Walk through the evidence
 
+These links open the live guest workspace without a login. Each link filters the underlying records. Opening a record does not send anything.
+
+| Check | Live record | What to verify |
+| --- | --- | --- |
+| Billing | [LY26-3653](https://brevane-kaoly.vercel.app/#billing-check) | A resolved Lyon repair at an indicative €413 before tax. Verify grouped invoices and coverage. |
+| Collection | [LY-F2026-00910](https://brevane-kaoly.vercel.app/#disputed-invoice) | Open the row. A dispute suspends reminders despite the overdue balance. |
+| Renewal | [CT-IDF-0206](https://brevane-kaoly.vercel.app/#renewal-check) | A prior annual fee of €2,920 before tax. Check other channels before preparing a new offer. |
+
+The [pilot calculator](https://brevane-kaoly.vercel.app/presentation.html#pilot) changes with your assumptions. The figures above come from the case export. Workspace edits can change the active queues.
+
 1. Open a home indicator. Read the calculation and source files, then open its review queue. In Lyon, visit LY25-6159 illustrates how a missing link can flag a job for review. Check coverage and grouped invoices before drafting anything.
 2. Open the invoice ledger. Filter by overdue age and customer. A dispute pauses collection. An imported file is evidence for review, not a direct bank feed.
 3. Review expiring contracts. Of 111 expired explicit-renewal contracts, 63 had a matching offer in the contracts mailbox. For the other 48, check the remaining channels first. For active contracts, the scheduler uses one calendar month before a verified expiry date.

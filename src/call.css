@@ -48,3 +48,11 @@
 .desk .callLaunch{color:var(--cold);background:var(--cold-soft);border:0}
 @media(max-width:1180px){.callColumns{grid-template-columns:1fr}.callPath em{display:none}.callPath b{font-size:13px}}
 @media(max-width:760px){.callPath{border-radius:20px;padding:12px 4px;gap:8px 0;grid-template-columns:repeat(3,minmax(0,1fr))}.callPath>div:nth-child(3):before{display:none}.callStage,.callTrace,.outputs{padding:20px}.callStage p.speech{font-size:18px}.callPath b{letter-spacing:-.03em}.callPath>div{gap:2px}.callPath>div>small{display:none}.callPath span{width:26px;height:26px;font-size:13px}.callPath>div:not(:last-child):before{top:12px}.callTop .rowActions{gap:16px}.callStage .mode{margin-block:8px}.callDemo .callStage .callMeta{gap:4px;font-size:13px}.callMeta span{padding-inline:8px}.callStage>.callActions>*{width:100%}.pitchLink{justify-self:center}}
+
+.callDemo .settlement{display:grid;gap:6px;padding:14px 18px;margin:12px 0 20px;background:#e7f6ef;color:#174e37;border-radius:16px;overflow-wrap:anywhere}
+.callDemo .settlement b{font:600 19px var(--display)}
+.callDemo .settlement span{font-size:15px;line-height:1.55}
+.callDemo .settlement small{color:#2c5748}
+.callDemo .callTrace ol{overflow-anchor:none}
+.callDemo .callPath>div,.callDemo .callPath small{min-width:0}
+@media(max-height:700px) and (min-width:761px){.callPath{padding-block:10px}.callPath em:not(.now){display:none}.callPath .present em{display:block}}

@@ -3,3 +3,5 @@
 
 
 .calculator{display:flex;flex-wrap:wrap;gap:14px}.calculator label{font-size:15px;display:grid;gap:6px;flex:1}.calculator input{font:500 18px system-ui;min-width:0;width:100%;padding:12px 16px;border:1px solid #536173;border-radius:14px}.calculator label{min-width:165px}.calculator input:focus{outline:3px solid #0757c8}
+
+.stats a{display:inline-flex;align-items:center;margin-top:8px;min-height:44px;font-size:15px;color:#a9e4ff;overflow-wrap:anywhere}

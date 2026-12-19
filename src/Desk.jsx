@@ -25,7 +25,7 @@ const fmt=d=>d?new Date(d).toLocaleDateString(locale()):''
 const number=n=>(n||0).toLocaleString(locale())
 const label=c=>c.blocked?'Suspendu':stages[c.step][0]
 
-function Journey({c}){
+function Journey({c,onDemo}){
  const stage=stages[c.step][2]
  const renew=c.origin?.startsWith('ct/')
  const start=renew||c.reopened?0:c.step==='triage'?3:c.origin?.startsWith('debt/')?5:c.origin?4:0
@@ -34,7 +34,7 @@ function Journey({c}){
  const stopped=c.outcome==='Offre refusée'?2:c.outcome==='Sans facturation justifiée'?5:99
  const roles=['SAV','Devis ou contrat','Planning et stock','Technicien','Facturation','Comptabilité']
  return <section className="journey">
-   <div className="journeyLabel">{c.id?c.kind+' · '+c.id:'Parcours client'}{c.id&&<b>{label(c)}</b>}</div>
+   <div className="journeyLabel">{c.id?c.kind+' · '+c.id:'Parcours client'}{c.id&&<b>{label(c)}</b>}{onDemo&&<button className="journeyDemo" onClick={onDemo}>See all 14 steps →</button>}</div>
    <div className="track" style={{'--stage-count':names.length}}>
     <JourneyCurve count={names.length} current={current} start={start} stopped={stopped}/>
     {names.map((name,i)=>{
@@ -88,9 +88,9 @@ function FieldDate(){return <label>Échéance vérifiée <input type="date" name
 export function Desk({site,flow,who,setRole,post,token,setBusy,busy,navigate,jump,auth,home}){
  const [desk,setDesk]=useState(),[id,setId]=useState(flow===-1?jump.reference||'':''),[group,groupBy]=useState(jump.group||'Bons ciblés')
  const [search,query]=useState(flow===-2?jump.reference:''),[offset,page]=useState(0),[resources,setResources]=useState({})
- const [message,tell]=useState(''),[error,warn]=useState(''),[tick,refresh]=useState(0),[filter,setFilter]=useState('Ouverts')
+ const [message,tell]=useState(''),[error,warn]=useState(''),[tick,refresh]=useState(0),[filter,setFilter]=useState(jump.keyword?'Tous':'Ouverts')
  const [demo,guide]=useState(false)
- const [keyword,setKeyword]=useState('')
+ const [keyword,setKeyword]=useState(jump.keyword||'')
  const recovery=flow===-2
  const c=id==='new'?{step:'intake'}:desk?.current?.id===id?desk?.current:null
  const request=async(body,signal)=>(await post('cycle',{site,flow:0,...body},signal)).json()
@@ -151,7 +151,7 @@ export function Desk({site,flow,who,setRole,post,token,setBusy,busy,navigate,jum
      <div><h1>{recovery?'À régulariser':id==='new'?'Nouvelle demande':id?'Dossier client':'De l’appel à l’encaissement'}</h1>
     <p>{recovery?'Contrôler le travail réalisé, les impayés et les échéances.':id?c?.subject||'Enregistrer la demande et désigner le prochain intervenant.':'Suivre chaque intervention jusqu’au règlement du solde.'}</p></div>
      <div className="deskActions">
-       <button className="ghost callLaunch" onClick={()=>home(-11)}>Démo · Lancer un appel</button>
+       <button className="ghost callLaunch" onClick={()=>home(-11)}><span aria-hidden="true">▶</span> Run call demo</button>
        <MoreActions>
        <button className="ghost" onClick={()=>guide(!demo)}>Guide du pilote</button>
        <button className="ghost" onClick={()=>window.open("/presentation.html","_blank","noopener")}>Présentation</button>
@@ -163,7 +163,7 @@ export function Desk({site,flow,who,setRole,post,token,setBusy,busy,navigate,jum
        {id&&!recovery?<button className="ghost" disabled={busy} onClick={()=>select('')}>Retour</button>:<button className="primary" disabled={busy} onClick={()=>select('new')}>Nouvelle demande</button>}
      </div>
    </div>
-   {demo&&<Guide view={view} select={select} guide={guide}/>}
+   {demo&&<Guide view={view} home={home} guide={guide}/>}
    {error&&<div role="alert" className="error"><ShieldAlert size={18}/>{error}<button onClick={()=>{warn('');refresh(t=>t+1)}}>Actualiser</button></div>}
    {message&&<div className="notice" role="status">{message}</div>}
    {!desk?<p role="status">Lecture de l’espace…</p>:recovery?
@@ -185,7 +185,15 @@ export function Desk({site,flow,who,setRole,post,token,setBusy,busy,navigate,jum
          <div className="events">{[...c.events].reverse().map((e,i)=><div key={i} className={e.role.startsWith('gpt-')?'agentEvent':''}><small>{new Date(e.at).toLocaleString(locale())} · {e.role}{e.actor&&e.actor!==e.role?' · '+e.actor:''}</small><b>{e.action}</b><p>{e.detail}</p></div>)}</div></section>}
      </div></>:id?<p>Dossier indisponible. Actualisez la sélection.</p>:<>
       <Indicators desk={desk} site={site} view={view}/>
-      <Journey c={{step:'intake'}}/>
+      {site==='Ensemble'&&<div className="proofLinks" role="navigation" aria-label="Explore case evidence">
+       <span>Explore the data</span>
+       <a href="/#billing-check">Visit to verify</a>
+       <a href="/#disputed-invoice">Disputed invoice</a>
+       <a href="/#renewal-check">Missed renewal</a>
+       <a href="/architecture.html">AI architecture ↗</a>
+       <a href="/presentation.html#pilot">Pilot pricing ↗</a>
+      </div>}
+      <Journey c={{step:'intake'}} onDemo={()=>home(-11)}/>
       <section className="workCard">
        <div className="split"><h2>Mes dossiers</h2><label className="find"><input placeholder="Client, facture ou dossier" value={keyword} onChange={e=>setKeyword(e.target.value)}/></label></div>
        <div className="queueTabs">{['Ouverts','Suspendus','Clôturés','Tous'].map(f=><button className={f===filter?'marked':''} key={f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
@@ -199,7 +207,7 @@ export function Desk({site,flow,who,setRole,post,token,setBusy,busy,navigate,jum
  </article>
 }
 
-function Guide({view,select,guide}){
+function Guide({view,home,guide}){
  function go(fn){guide(false);fn()}
  return <section className="workCard guide">
   <div className="split"><h2>Pourquoi Brévane perd de l’argent</h2><button onClick={()=>guide(false)}>Fermer</button></div>
@@ -213,7 +221,7 @@ function Guide({view,select,guide}){
   <p>Pour suivre le dépannage, ouvrez une demande, sélectionnez le métier indiqué et utilisez les références de votre dossier. Chaque décision alimente le journal. Le magasin réserve la pièce, le technicien documente son passage, la facturation vérifie le bon puis la comptabilité confirme chaque crédit bancaire.</p>
   <p>Pour tester les exports du cas, examinez le bon LY25-6159 à Lyon ou recherchez LY-F2026-00910 dans les impayés. Cette facture impose une revue SAV avant relance. Les brouillons restent dans l’espace.</p>
   <p>La file des contrats croise les renouvellements et les courriels sortants. Pour chaque échéance confirmée, la préparation démarre un mois avant le terme. Les montants des dossiers ouverts restent distincts des versements confirmés.</p>
-  <b>Offre pilote à valider · une agence, six semaines, 4 800 € HT maximum</b>
+  <a className="pitchLink" href="/presentation.html#pilot" target="_blank" rel="noreferrer">€1,200 initial review · €4,800 pilot cap, excl. VAT →</a>
   <p>Objectif de poursuite : couvrir le coût du pilote et le temps interne par la marge supplémentaire et les coûts évités constatés. Comparer les périodes à charge équivalente. Le recouvrement améliore la trésorerie et se mesure séparément.</p>
  </section>
 }
